@@ -15,6 +15,7 @@ function decodeHtml(value = '') {
     .replace(/&quot;/gi, '"').replace(/&#x27;|&#39;/gi, "'");
 }
 function textOf(html = '') {
+  html = html.replace(/<!\[CDATA\[/g, '').replace(/\]\]>/g, '');
   return decodeHtml(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<br\s*\/?>(?=.)/gi, '\n').replace(/<[^>]+>/g, ' '))
     .replace(/\u200b|\ufeff/g, '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
 }
