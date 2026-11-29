@@ -20,13 +20,12 @@ function textOf(html = '') {
     .replace(/\u200b|\ufeff/g, '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
 }
 function tagValue(source, name) {
-  const m = source.match(new RegExp('<' + name + '(?:\s[^>]*)?>([\s\S]*?)<\/' + name + '>', 'i'));
+  const m = source.match(new RegExp("<" + name + "[^>]*>([\\s\\S]*?)</" + name + ">", "i"));
   return m ? textOf(m[1]) : '';
 }
 function metaValue(source, property) {
-  const escaped = property.replace(':', '\\:');
-  const a = new RegExp('<meta[^>]+property=["\']' + escaped + '["\'][^>]+content=["\']([^"\']*)["\'][^>]*>', 'i');
-  const b = new RegExp('<meta[^>]+content=["\']([^"\']*)["\'][^>]+property=["\']' + escaped + '["\'][^>]*>', 'i');
+  const a = new RegExp("<meta[^>]+property=['\\\"]" + property + "['\\\"][^>]+content=['\\\"]([^'\\\"]*)['\\\"][^>]*>", "i");
+  const b = new RegExp("<meta[^>]+content=['\\\"]([^'\\\"]*)['\\\"][^>]+property=['\\\"]" + property + "['\\\"][^>]*>", "i");
   const m = source.match(a) || source.match(b);
   return m ? decodeHtml(m[1]) : '';
 }
