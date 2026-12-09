@@ -56,6 +56,13 @@ function isoDate(raw) {
   const d = new Date(raw);
   return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
 }
+// Restaurant visits go up on the Naver blog under 외식업현장탐방 for local search exposure. They are
+// not company blog content, so they stay on Naver and are never mirrored to the homepage.
+const EXCLUDED_CATEGORY = /외식업\s*(?:현장\s*)?탐방|맛집/;
+const EXCLUDED_TAG = /^외식업\s*탐방$/;
+function isExcluded(item) {
+  return EXCLUDED_CATEGORY.test(item.category || '') || item.tags.some((tag) => EXCLUDED_TAG.test(tag.replace(/\s+/g, '')));
+}
 function sourceIdOf(url) {
   const m = url.match(/\/(\d+)(?:\?|$)/);
   return m ? m[1] : '';
@@ -118,8 +125,10 @@ const items = parseItems(rss);
 const snapshot = JSON.parse(await fs.readFile(SNAPSHOT, 'utf8'));
 const existing = new Set((snapshot.posts || []).map((p) => p.sourceId).filter(Boolean));
 const added = [];
+const skipped = [];
 for (const item of items) {
   if (existing.has(item.sourceId)) continue;
+  if (isExcluded(item)) { skipped.push({ sourceId: item.sourceId, title: item.title, category: item.category }); continue; }
   const postUrl = 'https://blog.naver.com/PostView.naver?blogId=yumone_company&logNo=' + item.sourceId + '&redirect=Dlog&widgetTypeCall=true&noTrackingCode=true&directAccess=false';
   const html = await (await fetch(postUrl)).text();
   const title = metaValue(html, 'og:title') || item.title;
@@ -158,4 +167,4 @@ for (const item of items) {
 snapshot.posts.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)) || String(a.id).localeCompare(String(b.id)));
 snapshot.syncedAt = new Date().toISOString();
 await fs.writeFile(SNAPSHOT, JSON.stringify(snapshot, null, 1) + '\n', 'utf8');
-console.log(JSON.stringify({ checked: items.length, added }, null, 2));
+console.log(JSON.stringify({ checked: items.length, added, skipped }, null, 2));
