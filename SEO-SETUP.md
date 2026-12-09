@@ -10,6 +10,8 @@ Canonical origin: `https://yumone-company.vercel.app`. Keep NEXT_PUBLIC_SITE_URL
 
 The original robots policy allowed all public paths and had no Disallow paths. Explicit groups retain that policy. OAI-SearchBot, Claude-SearchBot and PerplexityBot are search-related. GPTBot and ClaudeBot are training-related; Google-Extended controls uses for Gemini training/grounding. Training access is not a prerequisite for ordinary search indexing. Add future restricted paths to the shared restrictedPaths list so each explicit group contains them. robots.txt is not access control; no authentication or firewall settings were changed.
 
+Query strings never address a page of their own on this site: `?q=`, `?page=` and `?category=` build internal search, filter and pagination views, and the rest are tracking links. They duplicate pages that already carry a canonical, so `restrictedPaths` blocks the crawl of `?q=`, `?page=` and `?category=` (both `?` and `&` positions) and proxy.ts returns `X-Robots-Tag: noindex, follow` for any address that still carries a query string. This retired the legacy PHP-site search address (`/?q=YTox…&page=2`) that Naver had indexed against the homepage. If a page ever needs a meaningful query parameter, give it a canonical and exempt it in proxy.ts instead of dropping the header.
+
 `public/llms.txt` is a supplemental public content guide for the requested audit. It does not guarantee AI citation or ranking. Update its verified links when publishing new content.
 
 ## GA4: prepared, not connected
@@ -23,6 +25,10 @@ No GA4/GTM configuration was found in source, local environment or the main Verc
 5. Only allowlisted public paths and static titles are sent. Query strings, hashes, form values, external referrers, names, phone numbers and email addresses are excluded. Nothing reports a consultation as submitted: the existing form does not send or persist inquiries.
 
 Google's `send_page_view:false` does **not** disable Enhanced Measurement history tracking by itself. The property-side setup in step 2 is required. Offline tracker checks do not prove real GA collection. Until a real stream is connected and checked, report **연결 준비 완료 / 실수집 미검증**.
+
+## Blog mirror
+
+`scripts/sync-naver-blog.mjs` runs every 15 minutes from `.github/workflows/mirror-naver-blog.yml` and appends Naver posts that are not in `content/blog/cms-snapshot.json` yet. It only adds: an existing `sourceId` is never rewritten, so a post set to `status: 'withdrawn'` stays off the site for good. 외식업현장탐방 posts (restaurant visits) are skipped and stay on Naver only. Titles and descriptions arrive with HTML entities, so decodeHtml maps named entities and metaValue reads a `content` attribute up to its own closing quote; a title containing an apostrophe used to be cut short.
 
 ## Sources
 - https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
