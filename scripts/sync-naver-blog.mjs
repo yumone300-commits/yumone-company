@@ -6,13 +6,22 @@ const SNAPSHOT = path.join(ROOT, 'content/blog/cms-snapshot.json');
 const IMAGE_DIR = path.join(ROOT, 'public/images/blog');
 const RSS_URL = 'https://rss.blog.naver.com/yumone_company.xml';
 
+// Naver serves titles and descriptions with HTML entities (&middot;, &ldquo;, &mdash;, …).
+// Numeric entities were handled but named ones were left as visible text such as “&middot;”.
+const NAMED_ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ensp: ' ', emsp: ' ', thinsp: ' ',
+  middot: '·', bull: '•', hellip: '…', mdash: '—', ndash: '–', horbar: '―', prime: '′', Prime: '″', permil: '‰',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', sbquo: '‚', bdquo: '„', laquo: '«', raquo: '»', lsaquo: '‹', rsaquo: '›',
+  copy: '©', reg: '®', trade: '™', deg: '°', plusmn: '±', times: '×', divide: '÷', minus: '−',
+  frac12: '½', frac14: '¼', frac34: '¾', sup1: '¹', sup2: '²', sup3: '³', micro: 'µ',
+  para: '¶', sect: '§', dagger: '†', Dagger: '‡', cent: '¢', pound: '£', yen: '¥', euro: '€', curren: '¤',
+  larr: '←', uarr: '↑', rarr: '→', darr: '↓', harr: '↔', lArr: '⇐', uArr: '⇑', rArr: '⇒', dArr: '⇓', hArr: '⇔',
+};
 function decodeHtml(value = '') {
   return value
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"').replace(/&#x27;|&#39;/gi, "'");
+    .replace(/&([a-zA-Z][a-zA-Z0-9]{1,9});/g, (m, name) => Object.hasOwn(NAMED_ENTITIES, name) ? NAMED_ENTITIES[name] : m);
 }
 function textOf(html = '') {
   html = html.replace(/<!\[CDATA\[/g, '').replace(/\]\]>/g, '');
@@ -23,11 +32,18 @@ function tagValue(source, name) {
   const m = source.match(new RegExp("<" + name + "[^>]*>([\\s\\S]*?)</" + name + ">", "i"));
   return m ? textOf(m[1]) : '';
 }
+// The content attribute must end at its own quote: a title like “맛집 '한우로'｜…” used to be cut
+// before the apostrophe, which published a truncated title.
 function metaValue(source, property) {
-  const a = new RegExp("<meta[^>]+property=['\\\"]" + property + "['\\\"][^>]+content=['\\\"]([^'\\\"]*)['\\\"][^>]*>", "i");
-  const b = new RegExp("<meta[^>]+content=['\\\"]([^'\\\"]*)['\\\"][^>]+property=['\\\"]" + property + "['\\\"][^>]*>", "i");
-  const m = source.match(a) || source.match(b);
-  return m ? decodeHtml(m[1]) : '';
+  const p = property.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const patterns = [
+    new RegExp('<meta[^>]+property=[\'"]' + p + '[\'"][^>]*?content="([^"]*)"', 'i'),
+    new RegExp('<meta[^>]+content="([^"]*)"[^>]*?property=[\'"]' + p + '[\'"]', 'i'),
+    new RegExp("<meta[^>]+property=['\"]" + p + "['\"][^>]*?content='([^']*)'", 'i'),
+    new RegExp("<meta[^>]+content='([^']*)'[^>]*?property=['\"]" + p + "['\"]", 'i'),
+  ];
+  for (const pattern of patterns) { const m = source.match(pattern); if (m) return decodeHtml(m[1]); }
+  return '';
 }
 function categoryOf(raw) {
   const s = raw.replace(/\s/g, '');
