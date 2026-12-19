@@ -1,8 +1,57 @@
 {
  "version": 1,
  "authority": "notion",
- "syncedAt": "2026-12-19T01:42:34.042Z",
+ "syncedAt": "2026-12-19T06:59:06.972Z",
  "posts": [
+  {
+   "id": "naver:yumone_company:224522870962",
+   "slug": "naver-224522870962",
+   "sourceId": "224522870962",
+   "sourceUrl": "https://blog.naver.com/yumone_company/224522870962",
+   "title": "가맹 모집 마케팅, 상담 전화가 안 오는 본사가 광고 전에 확인할 3가지",
+   "summary": "한 줄 요약: 가맹 상담이 안 오는 이유는 광고를 덜 해서가 아닙니다. 예비 창업자가 검색했을 때 우리 브랜드가 믿을 만하게 보이는지, 그 확인이 먼저입니다. \"광고는 하고 있는데, 가맹 상담 전화가 안 와요.\" 본사 대표님들을 만나면 요즘 제일 자주 듣는 말입니다. 포털 광고도 돌리고, 창업 박람회도 나가고, 블로그도 올리는데 상담 신청은 조용합니다. 저는 프랜차이즈 본사에서 20년을 일했습니다. 차이는 광고비가 아니었습니다. Q. 예비 창업자는 상담 신청 전에 뭘 확인할까요? 먼저 검색합니다. 네이버에서, 유튜브에서, 챗GPT ",
+   "category": "AI 마케팅",
+   "categoryManual": false,
+   "author": "염원컴퍼니",
+   "status": "published",
+   "publishedAt": "2026-12-19T06:52:19.000Z",
+   "sourcePublishedAt": "2026-12-19T06:52:19.000Z",
+   "firstPublishedAt": "2026-12-19T06:59:06.967Z",
+   "importedAt": "2026-12-19T06:59:06.967Z",
+   "collectionStatus": "direct",
+   "contentVerified": true,
+   "tags": [
+    "가맹모집마케팅",
+    "프랜차이즈마케팅대행",
+    "가맹상담",
+    "AI검색마케팅",
+    "프랜차이즈본사",
+    "브랜드컨설팅",
+    "염원컴퍼니",
+    "프차언니"
+   ],
+   "images": [
+    {
+     "id": "cover",
+     "role": "thumbnail",
+     "src": "/images/blog/thumbnails/ads-bright.webp",
+     "alt": "가맹 모집 마케팅, 상담 전화가 안 오는 본사가 광고 전에 확인할 3가지 대표 이미지",
+     "caption": "가맹 모집 마케팅, 상담 전화가 안 오는 본사가 광고 전에 확인할 3가지",
+     "kind": "original",
+     "status": "ready",
+     "rights": "approved",
+     "width": 966,
+     "height": 966
+    }
+   ],
+   "ctaCategory": "AI 마케팅",
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "Access Denied\n\nAccess Denied\n\nYou don't have permission to access \"http://blog.naver.com/PostView.naver?\" on this server.\nReference #18.aa37cb17.1797663546.30a9757f\nhttps://errors.edgesuite.net/18.aa3"
+    }
+   ]
+  },
   {
    "id": "naver:yumone_company:224521484176",
    "slug": "naver-224521484176",
