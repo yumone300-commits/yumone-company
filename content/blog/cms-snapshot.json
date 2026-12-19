@@ -34,7 +34,7 @@
     {
      "id": "cover",
      "role": "thumbnail",
-     "src": "/images/blog/thumbnails/ads-bright.webp",
+     "src": "/images/blog/naver-224522870962-cover.png",
      "alt": "가맹 모집 마케팅, 상담 전화가 안 오는 본사가 광고 전에 확인할 3가지 대표 이미지",
      "caption": "가맹 모집 마케팅, 상담 전화가 안 오는 본사가 광고 전에 확인할 3가지",
      "kind": "original",
@@ -42,13 +42,121 @@
      "rights": "approved",
      "width": 966,
      "height": 966
+    },
+    {
+     "id": "body-1",
+     "role": "body",
+     "src": "/images/blog/naver-224522870962-body-1.jpg",
+     "alt": "AI 마케팅 특강에서 강단에 선 염혜단 대표",
+     "caption": "프일모edu 8회 프랜차이즈 AI 마케팅 특강 현장",
+     "kind": "original",
+     "status": "ready",
+     "rights": "approved",
+     "width": 966,
+     "height": 1288
+    },
+    {
+     "id": "body-2",
+     "role": "body",
+     "src": "/images/blog/naver-224522870962-body-2.jpg",
+     "alt": "AI 답변에 인용되는 가게가 이깁니다 슬라이드를 보며 강의를 듣는 수강생",
+     "caption": "T1 SEO·GEO 강의 슬라이드",
+     "kind": "original",
+     "status": "ready",
+     "rights": "approved",
+     "width": 966,
+     "height": 1288
+    },
+    {
+     "id": "body-3",
+     "role": "body",
+     "src": "/images/blog/naver-224522870962-body-3.jpg",
+     "alt": "검색이 답변이 되었다 네이버도 AI 검색 시대 슬라이드",
+     "caption": "네이버 AI 검색 시대 강의 장면",
+     "kind": "original",
+     "status": "ready",
+     "rights": "approved",
+     "width": 966,
+     "height": 1288
+    },
+    {
+     "id": "body-4",
+     "role": "body",
+     "src": "/images/blog/naver-224522870962-body-4.jpg",
+     "alt": "프일모edu 8회 AI로 일하는 프랜차이즈 AI가 추천하는 브랜드 배너",
+     "caption": "프일모edu 8회 특강 현장 배너 (2026.12.9.)",
+     "kind": "original",
+     "status": "ready",
+     "rights": "approved",
+     "width": 966,
+     "height": 1717
+    },
+    {
+     "id": "body-5",
+     "role": "body",
+     "src": "/images/blog/naver-224522870962-body-5.jpg",
+     "alt": "좋은 정의형 문장의 5가지 규칙 슬라이드",
+     "caption": "PART 3 정의형 문장 작성 규칙",
+     "kind": "original",
+     "status": "ready",
+     "rights": "approved",
+     "width": 966,
+     "height": 1288
     }
    ],
    "ctaCategory": "AI 마케팅",
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Access Denied\n\nAccess Denied\n\nYou don't have permission to access \"http://blog.naver.com/PostView.naver?\" on this server.\nReference #18.aa37cb17.1797663546.30a9757f\nhttps://errors.edgesuite.net/18.aa3"
+     "text": "한 줄 요약: 가맹 상담이 안 오는 이유는 광고를 덜 해서가 아닙니다. 예비 창업자가 검색했을 때 우리 브랜드가 믿을 만하게 보이는지, 그 확인이 먼저입니다. \"광고는 하고 있는데, 가맹 상담 전화가 안 와요.\" 본사 대표님들을 만나면 요즘 제일 자주 듣는 말입니다. 포털 광고도 돌리고, 창업 박람회도 나가고, 블로그도 올리는데 상담 신청은 조용합니다. 저는 프랜차이즈 본사에서 20년을 일했습니다. 차이는 광고비가 아니었습니다."
+    },
+    {
+     "type": "image",
+     "imageId": "body-1"
+    },
+    {
+     "type": "paragraph",
+     "text": "Q. 예비 창업자는 상담 신청 전에 뭘 확인할까요? 먼저 검색합니다. 네이버에서, 유튜브에서, 챗GPT 같은 AI에게도 물어봅니다. 우리 브랜드가 안 나오면 상담 신청은 거기서 끝납니다. Q. 광고 전에 확인할 3가지는 뭔가요? 1) AI와 검색에 우리 브랜드가 제대로 나오는가 2) 기존 가맹점주 이야기가 보이는가 3) 상담 신청까지의 길이 짧은가"
+    },
+    {
+     "type": "image",
+     "imageId": "body-2"
+    },
+    {
+     "type": "paragraph",
+     "text": "염혜단 대표 / 프랜차이즈 본사 20년 / 『장사의 기술』 저자 브랜드명만 카톡으로 보내주세요. AI 답변 무료 확인. 카톡 http://pf.kakao.com/_qBDmn"
+    },
+    {
+     "type": "paragraph",
+     "text": "AI 마케팅 & 교육 전문기업 염원컴퍼니 pf.kakao.com"
+    },
+    {
+     "type": "paragraph",
+     "text": "Q. 그럼 광고는 언제 해야 하나요? 위 3가지가 갖춰진 뒤입니다."
+    },
+    {
+     "type": "image",
+     "imageId": "body-3"
+    },
+    {
+     "type": "paragraph",
+     "text": "체크리스트: 챗GPT 답변, 최근 글, 점주 콘텐츠, 신청 버튼, 당일 답변 담당자"
+    },
+    {
+     "type": "image",
+     "imageId": "body-4"
+    },
+    {
+     "type": "paragraph",
+     "text": "정리하면 가맹 상담이 안 오는 건 검색과 AI 답변에서 믿을 만하게 보이지 않기 때문입니다."
+    },
+    {
+     "type": "image",
+     "imageId": "body-5"
+    },
+    {
+     "type": "paragraph",
+     "text": "문의: 카톡 http://pf.kakao.com/_qBDmn 홈페이지 https://www.yumone.co.kr 전화 02-6949-6859 #가맹모집마케팅 #프랜차이즈마케팅대행 #가맹상담 #AI검색마케팅 #프랜차이즈본사 #브랜드컨설팅 #염원컴퍼니 #프차언니"
     }
    ]
   },
