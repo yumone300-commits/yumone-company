@@ -5,6 +5,30 @@ const ROOT = process.cwd();
 const SNAPSHOT = path.join(ROOT, 'content/blog/cms-snapshot.json');
 const IMAGE_DIR = path.join(ROOT, 'public/images/blog');
 const RSS_URL = 'https://rss.blog.naver.com/yumone_company.xml';
+// Naver's edge (Akamai) answers a bare Node fetch with an "Access Denied" page instead of the post.
+// Send the headers an ordinary browser sends so PostView.naver serves the real article.
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
+  'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+};
+const IMAGE_HEADERS = {
+  'User-Agent': BROWSER_HEADERS['User-Agent'],
+  'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+  'Accept-Language': BROWSER_HEADERS['Accept-Language'],
+  'Referer': 'https://blog.naver.com/',
+};
+// When Naver blocks the request it returns an Akamai error page (“Access Denied”, Reference #…,
+// errors.edgesuite.net) with none of the SmartEditor body. Saving that page as the post body would
+// publish garbage and mark the post as mirrored, so such a response is skipped for the next run.
+const BLOCKED_PAGE = /Access Denied|errors\.edgesuite/i;
+const BODY_CONTAINER = /class=["'][^"']*\bse-main-container\b/i;
+function blockedReason(html) {
+  if (!html) return 'empty response';
+  if (BLOCKED_PAGE.test(html)) return 'Access Denied page';
+  if (!BODY_CONTAINER.test(html)) return 'body container (se-main-container) missing';
+  return '';
+}
 
 // Naver serves titles and descriptions with HTML entities (&middot;, &ldquo;, &mdash;, …).
 // Numeric entities were handled but named ones were left as visible text such as “&middot;”.
@@ -111,8 +135,9 @@ async function saveCover(sourceId, coverUrl, category) {
   const fallback = category === 'SV·교육' ? '/images/blog/thumbnails/education-bright.webp' : category === '가맹점 매출' ? '/images/blog/thumbnails/place-bright.webp' : category === '가맹모집' ? '/images/blog/thumbnails/recruit-bright.webp' : '/images/blog/thumbnails/ads-bright.webp';
   if (!coverUrl) return fallback;
   try {
-    const r = await fetch(coverUrl);
+    const r = await fetch(coverUrl, { headers: IMAGE_HEADERS });
     if (!r.ok) return fallback;
+    if (!/^image\//i.test(r.headers.get('content-type') || '')) return fallback;
     const ext = safeExt(coverUrl, r.headers.get('content-type') || '');
     const file = path.join(IMAGE_DIR, 'naver-' + sourceId + '-cover.' + ext);
     await fs.writeFile(file, Buffer.from(await r.arrayBuffer()));
@@ -120,17 +145,26 @@ async function saveCover(sourceId, coverUrl, category) {
   } catch { return fallback; }
 }
 
-const rss = await (await fetch(RSS_URL)).text();
+const rssRes = await fetch(RSS_URL, { headers: BROWSER_HEADERS });
+const rss = await rssRes.text();
 const items = parseItems(rss);
 const snapshot = JSON.parse(await fs.readFile(SNAPSHOT, 'utf8'));
 const existing = new Set((snapshot.posts || []).map((p) => p.sourceId).filter(Boolean));
 const added = [];
 const skipped = [];
+const blocked = [];
 for (const item of items) {
   if (existing.has(item.sourceId)) continue;
   if (isExcluded(item)) { skipped.push({ sourceId: item.sourceId, title: item.title, category: item.category }); continue; }
   const postUrl = 'https://blog.naver.com/PostView.naver?blogId=yumone_company&logNo=' + item.sourceId + '&redirect=Dlog&widgetTypeCall=true&noTrackingCode=true&directAccess=false';
-  const html = await (await fetch(postUrl)).text();
+  const res = await fetch(postUrl, { headers: BROWSER_HEADERS });
+  const html = await res.text();
+  const reason = !res.ok ? 'HTTP ' + res.status : blockedReason(html);
+  if (reason) {
+    blocked.push({ sourceId: item.sourceId, title: item.title, reason });
+    console.warn('[skip] ' + item.sourceId + ' — ' + reason + ' (not saved; will retry on next run)');
+    continue;
+  }
   const title = metaValue(html, 'og:title') || item.title;
   const summary = (metaValue(html, 'og:description') || item.description).slice(0, 300);
   const category = categoryOf(item.category);
@@ -167,4 +201,4 @@ for (const item of items) {
 snapshot.posts.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)) || String(a.id).localeCompare(String(b.id)));
 snapshot.syncedAt = new Date().toISOString();
 await fs.writeFile(SNAPSHOT, JSON.stringify(snapshot, null, 1) + '\n', 'utf8');
-console.log(JSON.stringify({ checked: items.length, added, skipped }, null, 2));
+console.log(JSON.stringify({ checked: items.length, added, skipped, blocked }, null, 2));
