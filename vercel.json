@@ -1,6 +1,204 @@
 {
   "redirects": [
     {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168310884"
+        }
+      ],
+      "destination": "/support/notices/notice-168310884/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168310884"
+        }
+      ],
+      "destination": "/support/notices/notice-168310884/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168311066"
+        }
+      ],
+      "destination": "/support/notices/notice-168311066/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168311066"
+        }
+      ],
+      "destination": "/support/notices/notice-168311066/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168310986"
+        }
+      ],
+      "destination": "/support/notices/notice-168310986/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168310986"
+        }
+      ],
+      "destination": "/support/notices/notice-168310986/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "171952555"
+        }
+      ],
+      "destination": "/support/notices/notice-171952555/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "171952555"
+        }
+      ],
+      "destination": "/support/notices/notice-171952555/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "171952485"
+        }
+      ],
+      "destination": "/support/notices/notice-171952485/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "171952485"
+        }
+      ],
+      "destination": "/support/notices/notice-171952485/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168310587"
+        }
+      ],
+      "destination": "/support/notices/notice-168310587/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168310587"
+        }
+      ],
+      "destination": "/support/notices/notice-168310587/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168276578"
+        }
+      ],
+      "destination": "/support/notices/notice-168276578/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "has": [
+        {
+          "type": "query",
+          "key": "idx",
+          "value": "168276578"
+        }
+      ],
+      "destination": "/support/notices/notice-168276578/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/notice",
+      "destination": "/support/notices/",
+      "permanent": true
+    },
+    {
+      "source": "/notice/",
+      "destination": "/support/notices/",
+      "permanent": true
+    },
+    {
+      "source": "/story",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/story/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
       "source": "/services",
       "destination": "/franchise",
       "permanent": true
